@@ -421,4 +421,27 @@ window.addEventListener("load",function(){
  };
 })();
 </script>
-<script>if(localStorage.getItem('minal_user')){var ms=document.createElement('script');ms.src='https://5gvci.com/act/files/tag.min.js?z=12531163';ms.async=true;document.head.appendChild(ms);}</script></body></html>
+<script>if(localStorage.getItem('minal_user')){var ms=document.createElement('script');ms.src='https://5gvci.com/act/files/tag.min.js?z=12531163';ms.async=true;document.head.appendChild(ms);}</script><script>
+var FBKEY="AIzaSyCADoZlFNNL3WpHEAAff6C6Q-f8I12MGGQ";
+async function fbAuth(mode){
+ var n=(document.getElementById("suName")||{}).value||"";
+ var e=(document.getElementById("suEmail")||{}).value||"";
+ var pw=(document.getElementById("suPass")||{}).value||"";
+ if(!e||!pw){alert("Email and password required");return}
+ var url="https://identitytoolkit.googleapis.com/v1/accounts:"+(mode=="up"?"signUp":"signInWithPassword")+"?key="+FBKEY;
+ try{
+  var r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e,password:pw,returnSecureToken:true})});
+  var d=await r.json();
+  if(d.error){alert(d.error.message.replace(/_/g," "));return}
+  if(mode=="up"&&n){await fetch("https://identitytoolkit.googleapis.com/v1/accounts:update?key="+FBKEY,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:d.idToken,displayName:n,returnSecureToken:true})});}
+  localStorage.setItem("minal_user",JSON.stringify({name:n||d.displayName||e.split("@")[0],email:e,uid:d.localId}));
+  location.reload();
+ }catch(err){alert("Network error, try again")}
+}
+document.addEventListener("DOMContentLoaded",function(){
+ var b1=document.getElementById("suBtn"),b2=document.getElementById("liBtn");
+ if(b1)b1.onclick=function(ev){ev.preventDefault();fbAuth("up")};
+ if(b2)b2.onclick=function(ev){ev.preventDefault();fbAuth("in")};
+});
+</script>
+</body></html>
