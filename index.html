@@ -282,4 +282,20 @@ document.getElementById("voStop").onclick=function(){speechSynthesis.cancel()};
  refresh();
 })();
 </script>
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+/* Real Google sign in */
+window.addEventListener("load",function(){
+ var gb=document.getElementById("googleBtn"); if(!gb||!window.google)return;
+ google.accounts.id.initialize({client_id:"487202285294-lugin7t1b9fs8oqroer4dg1orkp2apta.apps.googleusercontent.com",
+  callback:function(r){
+    try{var pay=JSON.parse(atob(r.credential.split(".")[1].replace(/-/g,"+").replace(/_/g,"/")));
+    localStorage.setItem("minal_user",JSON.stringify({name:pay.name,email:pay.email}));
+    if(pay.picture)localStorage.setItem("minal_pic_"+pay.email,pay.picture);
+    location.reload();}catch(e){alert("Google login nahi hua, dobara try karen.");}
+  }});
+ gb.onclick=function(){google.accounts.id.prompt();};
+});
+</script>
 </body></html>
