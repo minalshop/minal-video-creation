@@ -250,4 +250,36 @@ document.getElementById("voStop").onclick=function(){speechSynthesis.cancel()};
    alert("Google sign up jald aa raha hai. Abhi email se sign up karen.");};
 })();
 </script>
+
+<div id="profileMenu" style="position:fixed;top:56px;right:10px;z-index:99;background:#fff;border:2px solid #a855f7;border-radius:16px;padding:14px;width:230px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.3)">
+<div style="text-align:center"><img id="profPic" style="width:72px;height:72px;border-radius:50%;object-fit:cover;background:#e9d5ff"><p id="profName" style="font-weight:800;margin:6px"></p></div>
+<label style="display:block;background:#7c3aed;color:#fff;text-align:center;padding:10px;border-radius:10px;cursor:pointer;font-weight:700;margin:6px 0">📷 Add Profile Picture<input type="file" id="picInput" accept="image/*" style="display:none"></label>
+<button id="resetPass" style="width:100%;padding:10px;border-radius:10px;border:2px solid #ddd;background:#fff;font-weight:700;cursor:pointer;margin:6px 0">⚙️ Settings · Reset Password</button>
+<button id="profLogout" style="width:100%;padding:10px;border-radius:10px;border:0;background:#e11d2e;color:#fff;font-weight:800;cursor:pointer;margin:6px 0">Logout</button>
+</div>
+<script>
+/* Profile menu: picture, settings reset password, logout */
+(function(){
+ var chip=document.getElementById("userChip"),menu=document.getElementById("profileMenu");
+ function refresh(){
+   var u=JSON.parse(localStorage.getItem("minal_user")||"null");
+   if(u){document.getElementById("profName").textContent=u.name+"\n"+u.email;
+     var pic=localStorage.getItem("minal_pic_"+u.email);
+     if(pic)document.getElementById("profPic").src=pic;}
+ }
+ chip.onclick=function(){refresh();menu.style.display=menu.style.display=="none"?"block":"none";};
+ document.getElementById("picInput").onchange=function(e){
+   var f=e.target.files[0];if(!f)return;var r=new FileReader();
+   r.onload=function(){var u=JSON.parse(localStorage.getItem("minal_user"));
+     localStorage.setItem("minal_pic_"+u.email,r.result);refresh();};
+   r.readAsDataURL(f);};
+ document.getElementById("resetPass").onclick=function(){
+   var u=JSON.parse(localStorage.getItem("minal_user")||"null");if(!u)return;
+   var np=prompt("Naya password likhen:");if(!np)return;
+   var users=JSON.parse(localStorage.getItem("minal_users")||"{}");
+   if(users[u.email]){users[u.email].pass=np;localStorage.setItem("minal_users",JSON.stringify(users));alert("Password change ho gaya.");}};
+ document.getElementById("profLogout").onclick=function(){localStorage.removeItem("minal_user");location.reload();};
+ refresh();
+})();
+</script>
 </body></html>
