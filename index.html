@@ -457,7 +457,7 @@ document.addEventListener("DOMContentLoaded",function(){
   btn.disabled=true;
   try{
    var full=prompt+", "+type+", "+style+", ultra detailed, professional quality, beautiful lighting, masterpiece, no watermark";
-   var r=await fetch("https://aihorde.net/api/v2/generate/async",{method:"POST",headers:{"Content-Type":"application/json","apikey":"0000000000"},body:JSON.stringify({prompt:full,params:{width:1024,height:1024,steps:40},nsfw:false,censor_nsfw:true,models:["AlbedoBase XL (SDXL)","DreamShaper XL"]})});
+   var r=await fetch("https://aihorde.net/api/v2/generate/async",{method:"POST",headers:{"Content-Type":"application/json","apikey":"0000000000"},body:JSON.stringify({prompt:full,params:{width:576,height:576,steps:30},nsfw:false,censor_nsfw:true,models:["AlbedoBase XL (SDXL)","DreamShaper XL"]})});
    var d=await r.json(); if(!d.id)throw new Error("busy");
    for(var i=0;i<60;i++){
     await new Promise(function(res){setTimeout(res,3000)});
