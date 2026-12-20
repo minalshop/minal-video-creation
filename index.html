@@ -298,4 +298,31 @@ window.addEventListener("load",function(){
  gb.onclick=function(){google.accounts.id.prompt();};
 });
 </script>
+
+<script>
+/* Voiceover up to 10 minutes: split long text into chunks */
+(function(){
+ var btn=document.getElementById("voBtn"); if(!btn)return;
+ btn.onclick=function(){
+   var ta=document.querySelector("textarea#voText,textarea[id*=voice i],textarea[id*=vo i]");
+   var text=ta?ta.value.trim():"";
+   if(!text){alert("Pehle text likhen.");return;}
+   if(text.length>8000){alert("Voiceover ek dafa mein zyada se zyada 10 minute ka hai. Text chota karen.");return;}
+   if(!spend(5))return;
+   speechSynthesis.cancel();
+   var chunks=text.match(/[^.!?۔\n]+[.!?۔]?/g)||[text];
+   var langSel=document.getElementById("voLang");
+   var charSel=document.getElementById("voChar");
+   chunks.forEach(function(c){
+     var u=new SpeechSynthesisUtterance(c.trim());
+     if(langSel)u.lang=langSel.value;
+     var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&langSel&&v.lang.indexOf(langSel.value.slice(0,2))===0});
+     if(vs.length&&charSel)u.voice=vs[charSel.selectedIndex%vs.length];
+     speechSynthesis.speak(u);
+   });
+ };
+ var note=document.createElement("p");note.textContent="🎙️ One voiceover can be up to 10 minutes long.";
+ btn.parentNode.insertBefore(note,btn);
+})();
+</script>
 </body></html>
