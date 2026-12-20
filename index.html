@@ -444,4 +444,39 @@ document.addEventListener("DOMContentLoaded",function(){
  if(b2)b2.onclick=function(ev){ev.preventDefault();fbAuth("in")};
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ var btn=document.getElementById("imgBtn"); if(!btn)return;
+ btn.onclick=async function(ev){
+  ev.preventDefault();
+  var prompt=document.getElementById("imgPrompt").value.trim();
+  if(!prompt){alert("Write a prompt first");return}
+  var type=document.getElementById("imgType").value, style=document.getElementById("imgStyle").value;
+  var out=document.getElementById("imgOut");
+  out.innerHTML="<p>🎨 Creating your image... please wait 30-60 seconds</p>";
+  btn.disabled=true;
+  try{
+   var full=prompt+", "+type+", "+style+", ultra detailed, professional quality, beautiful lighting, masterpiece, no watermark";
+   var r=await fetch("https://aihorde.net/api/v2/generate/async",{method:"POST",headers:{"Content-Type":"application/json","apikey":"0000000000"},body:JSON.stringify({prompt:full,params:{width:768,height:768,steps:25},nsfw:false,censor_nsfw:true})});
+   var d=await r.json(); if(!d.id)throw new Error("busy");
+   for(var i=0;i<60;i++){
+    await new Promise(function(res){setTimeout(res,3000)});
+    var cr=await fetch("https://aihorde.net/api/v2/generate/check/"+d.id); var cd=await cr.json();
+    out.innerHTML="<p>🎨 Creating... "+(cd.done?"almost done":"please wait")+"</p>";
+    if(cd.done){
+     var sr=await fetch("https://aihorde.net/api/v2/generate/status/"+d.id); var sd=await sr.json();
+     var img=sd.generations&&sd.generations[0]&&sd.generations[0].img;
+     if(!img)throw new Error("no image");
+     out.innerHTML='<img src="'+img+'" style="max-width:100%;border-radius:14px"><br><a href="'+img+'" download="minal-image.jpg" target="_blank" style="font-weight:700">⬇️ Download Image</a>';
+     btn.disabled=false; return;
+    }
+   }
+   throw new Error("timeout");
+  }catch(e){
+   out.innerHTML="<p>Image service is busy, please tap Create again in 1 minute. Your tokens are safe.</p>";
+   btn.disabled=false;
+  }
+ };
+});
+</script>
 </body></html>
