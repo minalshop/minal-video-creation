@@ -490,7 +490,7 @@ document.addEventListener("DOMContentLoaded",function(){
   var text=document.getElementById("voText").value.trim(); if(!text){alert("Write voiceover text first");return null}
   var parts=chunks(text), blobs=[];
   for(var i=0;i<parts.length;i++){
-   var url="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang()+"&q="+encodeURIComponent(parts[i]);
+   var url="https://api.allorigins.win/raw?url="+encodeURIComponent("https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl="+lang()+"&q="+encodeURIComponent(parts[i]));
    var r=await fetch(url); if(!r.ok)throw new Error("tts");
    blobs.push(await r.blob());
   }
