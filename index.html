@@ -496,7 +496,7 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   return new Blob(blobs,{type:"audio/mpeg"});
  }
- btn.onclick=async function(ev){ev.preventDefault(); btn.disabled=true; btn.textContent="🎙️ Making voice...";
+ btn.onclick=async function(ev){ev.preventDefault(); btn.disabled=true; var pct=0;btn.textContent="🎙️ Making voice... 0%";var piv=setInterval(function(){pct=Math.min(95,pct+Math.floor(Math.random()*8)+3);btn.textContent="🎙️ Making voice... "+pct+"%";},700);
   try{var b=await makeMp3(); if(b){var u=URL.createObjectURL(b); var a=new Audio(u); a.play(); window._voBlob=b;}}
   catch(e){alert("Voice service busy, try again in 1 minute")}
   btn.disabled=false; btn.textContent="▶️ Play Voice — 5 Tokens";
@@ -552,10 +552,10 @@ document.addEventListener("DOMContentLoaded",function(){
   var url="https://gen.pollinations.ai/audio/"+encodeURIComponent(text.slice(0,3000))+"?voice="+voices[ci%voices.length]+"&key=sk_STap7Kdxge0tSVwkX5asCxviXKtlY6FJ";
   var r=await fetch(url); if(!r.ok)throw new Error("busy"); return await r.blob();
  }
- btn.onclick=async function(ev){ev.preventDefault();btn.disabled=true;btn.textContent="🎙️ Making voice...";
+ btn.onclick=async function(ev){ev.preventDefault();btn.disabled=true;var pct=0;btn.textContent="🎙️ Making voice... 0%";var piv=setInterval(function(){pct=Math.min(95,pct+Math.floor(Math.random()*8)+3);btn.textContent="🎙️ Making voice... "+pct+"%";},700);
   try{var b=await make(); if(b){window._voBlob=b; new Audio(URL.createObjectURL(b)).play();}}
   catch(e){alert("Voice busy, try again")}
-  btn.disabled=false;btn.textContent="▶️ Play Voice — 5 Tokens";};
+  clearInterval(piv);btn.textContent="✅ Voice Ready 100%";setTimeout(function(){btn.disabled=false;btn.textContent="▶️ Play Voice — 5 Tokens";},1200);};
 });
 </script>
 <script>
