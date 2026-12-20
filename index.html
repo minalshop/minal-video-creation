@@ -381,4 +381,43 @@ window.addEventListener("load",function(){
  };
 })();
 </script>
+
+<script>
+/* Better images: type selector + strong prompt */
+(function(){
+ var btn=document.getElementById("imgBtn"); if(!btn)return;
+ var sel=document.createElement("select");sel.id="imgType";
+ sel.style.cssText="width:100%;padding:12px;border-radius:12px;margin:8px 0;font-weight:700";
+ sel.innerHTML='<option value="">🖼️ Normal Image</option>'
+ +'<option value="advertisement poster design, bold headline space at top, product in center, bright commercial lighting, professional ad layout, eye-catching colors">📢 Advertisement / Ad Poster</option>'
+ +'<option value="product advertisement photo, product hero shot on clean background, studio lighting, commercial photography, sharp details">🛍️ Product Ad Photo</option>'
+ +'<option value="social media post design, vibrant, modern layout, space for text, scroll-stopping">📱 Social Media Post</option>'
+ +'<option value="youtube thumbnail design, big expressive subject, high contrast, bright colors, click-worthy">▶️ YouTube Thumbnail</option>'
+ +'<option value="logo design, clean vector style, centered symbol, plain background, professional branding">⭐ Logo</option>'
+ +'<option value="cartoon character scene, colorful animation style, cute characters, detailed background">🎨 Cartoon Scene</option>';
+ btn.parentNode.insertBefore(sel,btn);
+ btn.onclick=function(){
+   var pr=document.getElementById("imgPrompt").value.trim();
+   if(!pr)return alert("Write a prompt first");
+   if(!spend(10))return;
+   var out=document.getElementById("imgOut");
+   out.innerHTML="⏳ Creating your image exactly from your prompt… (20-40 seconds)";
+   var wh=document.getElementById("imgSize").value.split("x");
+   var style=document.getElementById("imgStyle").value;
+   var type=sel.value;
+   var full=pr+(type?", "+type:"")+", "+style+", ultra detailed, sharp focus, professional quality, correct anatomy, natural proportions, beautiful lighting, masterpiece, 8k, no watermark, no blur, no distorted hands, no extra fingers";
+   var seed=Math.floor(Math.random()*999999);
+   var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(full)+"?width="+wh[0]+"&height="+wh[1]+"&seed="+seed+"&nologo=true&model=flux&enhance=true";
+   var img=new Image();img.crossOrigin="anonymous";img.style.maxWidth="100%";img.style.borderRadius="14px";
+   img.onload=function(){out.innerHTML="";out.appendChild(img);
+     var a=document.createElement("a");a.href=url;a.download="minal-image.jpg";a.textContent="⬇️ Download Image";
+     a.style.cssText="display:block;margin-top:10px;font-weight:900;color:#7c3aed";out.appendChild(a);
+     var b=document.createElement("button");b.textContent="🔄 Create Again (New Version)";
+     b.style.cssText="width:100%;padding:12px;border-radius:12px;border:2px solid #a855f7;background:#fff;font-weight:800;cursor:pointer;margin-top:8px";
+     b.onclick=function(){btn.onclick()};out.appendChild(b);};
+   img.onerror=function(){out.innerHTML="Image nahi bani, dobara try karen.";};
+   img.src=url;
+ };
+})();
+</script>
 </body></html>
