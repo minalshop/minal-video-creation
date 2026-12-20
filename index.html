@@ -177,4 +177,23 @@ document.getElementById("voBtn").onclick=function(){
   speechSynthesis.speak(u);
 };
 document.getElementById("voStop").onclick=function(){speechSynthesis.cancel()};
-</script></body></html>
+</script>
+<script>
+/* Image, Voiceover and plans only after sign up / login */
+(function(){
+  function gate(){
+    var u=localStorage.getItem("minal_user");
+    document.querySelectorAll("main section.card").forEach(function(s){
+      if(s.querySelector("#suBtn")){s.style.display="";return}
+      s.style.display=u?"":"none";
+    });
+    var tb=document.getElementById("tokenBar"); if(tb)tb.style.display=u?"":"none";
+  }
+  gate();
+  ["suBtn","liBtn","loBtn"].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b)b.addEventListener("click",function(){setTimeout(gate,50)});
+  });
+})();
+</script>
+</body></html>
