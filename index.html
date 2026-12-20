@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Minal Image & Voice Creation — Free Image Creator and Voiceover</title>
 <meta name="description" content="Free image creation from prompt and free voiceover in Urdu, Hindi and English with voice characters.">
 <link rel="icon" href="logo.png">
@@ -18,16 +18,16 @@ button{width:100%;padding:15px;margin-top:12px;border-radius:12px;border:0;color
 footer{text-align:center;padding:22px;color:#555}
 </style></head><body>
 <header><img src="logo.png" alt="Minal Video Creation">
-<h1>Image Creation & Voiceover — Bilkul Free</h1>
-<p class="sub">Prompt likho, achi tasveer banao. Text likho, apne character ki awaz mein voiceover suno.</p></header>
+<h1>Image Creation & Voiceover — Completely Free</h1>
+<p class="sub">Write a prompt and create a beautiful image. Write text and hear it in your character voice.</p></header>
 <main>
 <div id="tokenBar"></div>
 
 <section class="card">
 <h2>🖼️ Image Creation</h2>
-<textarea id="imgPrompt" rows="3" placeholder="Prompt likho — misal: Kadu aur Pado jungle mein aam kha rahe hain, cartoon style"></textarea>
+<textarea id="imgPrompt" rows="3" placeholder="Write your prompt — example: Kadu and Pado eating mangoes in the jungle, cartoon style"></textarea>
 <select id="imgStyle">
-<option value="photorealistic, ultra detailed, 8k, natural light, sharp focus">📸 Realistic Tasveer</option>
+<option value="photorealistic, ultra detailed, 8k, natural light, sharp focus">📸 Realistic Image</option>
 <option value="colorful 3D cartoon animation style, cute, bright colours">🎨 Cartoon</option>
 <option value="anime style, vibrant, detailed anime art">🌸 Anime</option>
 <option value="cinematic film still, dramatic lighting, movie scene">🎬 Cinematic</option>
@@ -38,21 +38,21 @@ footer{text-align:center;padding:22px;color:#555}
 <option value="576x1024">📱 Mobile 9:16</option>
 <option value="1024x576">🖥️ YouTube 16:9</option>
 </select>
-<button class="red" id="imgBtn">Tasveer Banao — 10 Tokens</button>
+<button class="red" id="imgBtn">Create Image — 10 Tokens</button>
 <div id="imgOut"></div>
 </section>
 
 <section class="card">
 <h2>🎙️ Voiceover</h2>
-<textarea id="voText" rows="4" placeholder="Voiceover ka text yahan likho"></textarea>
+<textarea id="voText" rows="4" placeholder="Write your voiceover text here"></textarea>
 <select id="voLang">
 <option value="ur-PK">🇵🇰 Urdu Characters</option>
 <option value="hi-IN">🇮🇳 Hindi Characters</option>
 <option value="en-US">🇬🇧 English Characters</option>
 </select>
 <select id="voChar"></select>
-<button class="navy" id="voBtn">Awaz Chalao — 5 Tokens</button>
-<button class="red" id="voStop">Awaz Band Karo</button>
+<button class="navy" id="voBtn">Play Voice — 5 Tokens</button>
+<button class="red" id="voStop">Stop Voice</button>
 </section>
 </main>
 <footer>Minal Creation · video.minalshop.com · Free now, subscription later</footer>
@@ -60,34 +60,34 @@ footer{text-align:center;padding:22px;color:#555}
 var KEY="minal_tokens_v1";
 function today(){return new Date().toISOString().slice(0,10)}
 function loadT(){try{var d=JSON.parse(localStorage.getItem(KEY)||"{}");if(d.date!==today())d={date:today(),left:50};return d}catch(e){return{date:today(),left:50}}}
-function showT(d){document.getElementById("tokenBar").textContent="🎟️ Aaj ke tokens: "+d.left+" / 50 · Tasveer 10 · Voiceover 5 · Kal phir 50 milenge"}
-function spend(n){var d=loadT();if(d.left<n){alert("Aaj ke tokens khatam ho gaye. Kal phir 50 tokens milenge.");return false}d.left-=n;localStorage.setItem(KEY,JSON.stringify(d));showT(d);return true}
+function showT(d){document.getElementById("tokenBar").textContent="🎟️ Today's tokens: "+d.left+" / 50 · Image 10 · Voiceover 5 · 50 again tomorrow"}
+function spend(n){var d=loadT();if(d.left<n){alert("Today's tokens are finished. You will get 50 again tomorrow.");return false}d.left-=n;localStorage.setItem(KEY,JSON.stringify(d));showT(d);return true}
 showT(loadT());
 
 document.getElementById("imgBtn").onclick=function(){
-  var pr=document.getElementById("imgPrompt").value.trim();if(!pr)return alert("Pehle prompt likho");
+  var pr=document.getElementById("imgPrompt").value.trim();if(!pr)return alert("Write a prompt first");
   if(!spend(10))return;
-  var out=document.getElementById("imgOut");out.innerHTML="Tasveer ban rahi hai, prompt ke hisab se…";
+  var out=document.getElementById("imgOut");out.innerHTML="Creating your image from your prompt…";
   var wh=document.getElementById("imgSize").value.split("x");
   var full=pr+", "+document.getElementById("imgStyle").value+", masterpiece, best quality, no text, no watermark, no blur";
   var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(full)+"?width="+wh[0]+"&height="+wh[1]+"&seed="+Math.floor(Math.random()*99999)+"&nologo=true&model=flux";
   var img=new Image();img.crossOrigin="anonymous";
   img.onload=function(){out.innerHTML="";out.appendChild(img);
-    var a=document.createElement("a");a.href=url;a.download="minal-image.jpg";a.textContent="⬇️ Tasveer Download Karo";
+    var a=document.createElement("a");a.href=url;a.download="minal-image.jpg";a.textContent="⬇️ Download Image";
     a.style.cssText="display:block;margin-top:10px;font-weight:800";out.appendChild(a)};
-  img.onerror=function(){out.innerHTML="Tasveer nahi bani, dobara try karo."};
+  img.onerror=function(){out.innerHTML="Image could not be created, try again."};
   img.src=url;
 };
 
 var chars={
-"ur-PK":[["Kadu — Mazedar Ladka",1.4,1],["Pado — Choti Ladki",1.8,1.05],["Sheru — Bhaari Mard",0.7,0.9],["Dada Jaan — Buzurg",0.8,0.8],["Ammi — Narm Aurat",1.2,0.95],["Kahani Sunane Wala",1,0.92],["News Wala",1,1.1],["Bacha — Shararti",1.9,1.1]],
-"hi-IN":[["Raju — Mazedar Ladka",1.4,1],["Chinki — Choti Ladki",1.8,1.05],["Sher Singh — Bhaari Mard",0.7,0.9],["Dada Ji — Buzurg",0.8,0.8],["Maa — Narm Aurat",1.2,0.95],["Katha Sunane Wala",1,0.92],["News Wala",1,1.1],["Chotu — Shararti Bacha",1.9,1.1]],
+"ur-PK":[["Kadu — Funny Boy",1.4,1],["Pado — Little Girl",1.8,1.05],["Sheru — Deep Man",0.7,0.9],["Grandfather — Old Man",0.8,0.8],["Mother — Soft Woman",1.2,0.95],["Storyteller",1,0.92],["News Anchor",1,1.1],["Kid — Naughty Child",1.9,1.1]],
+"hi-IN":[["Raju — Funny Boy",1.4,1],["Chinki — Little Girl",1.8,1.05],["Sher Singh — Deep Man",0.7,0.9],["Grandfather — Old Man",0.8,0.8],["Mother — Soft Woman",1.2,0.95],["Storyteller",1,0.92],["News Anchor",1,1.1],["Chotu — Naughty Child",1.9,1.1]],
 "en-US":[["Jack — Funny Boy",1.4,1],["Lily — Little Girl",1.8,1.05],["Leo — Deep Man",0.7,0.9],["Grandpa — Old Man",0.8,0.8],["Mom — Soft Woman",1.2,0.95],["Storyteller",1,0.92],["News Anchor",1,1.1],["Kid — Naughty Child",1.9,1.1]]};
 var langSel=document.getElementById("voLang"),charSel=document.getElementById("voChar");
 function fill(){charSel.innerHTML="";chars[langSel.value].forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent="🎭 "+c[0];charSel.appendChild(o)})}
 langSel.onchange=fill;fill();
 document.getElementById("voBtn").onclick=function(){
-  var t=document.getElementById("voText").value.trim();if(!t)return alert("Pehle text likho");
+  var t=document.getElementById("voText").value.trim();if(!t)return alert("Write text first");
   if(!spend(5))return;
   var c=chars[langSel.value][Number(charSel.value)];
   speechSynthesis.cancel();
