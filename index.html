@@ -325,4 +325,60 @@ window.addEventListener("load",function(){
  btn.parentNode.insertBefore(note,btn);
 })();
 </script>
+
+<div id="payModal" style="position:fixed;inset:0;background:rgba(20,0,40,.75);z-index:200;display:none;align-items:center;justify-content:center;padding:16px">
+<div style="background:#fff;border-radius:20px;padding:22px;max-width:420px;width:100%;max-height:92vh;overflow:auto">
+<h2 id="payTitle" style="margin-top:0;color:#3b0764">Buy Plan</h2>
+<p><b>Step 1:</b> Pay on Binance<br>Binance Pay ID: <b style="font-size:20px">1023368489</b><br><span id="payAmount"></span></p>
+<p><b>Step 2:</b> Upload payment screenshot</p>
+<input type="file" id="payShot" accept="image/*" style="width:100%">
+<img id="payPreview" style="width:100%;border-radius:12px;margin-top:10px;display:none">
+<p><b>Step 3:</b> Your name & email</p>
+<textarea id="payName" rows="1" placeholder="Your name"></textarea>
+<textarea id="payEmail" rows="1" placeholder="Email address"></textarea>
+<button id="paySubmit" style="width:100%;padding:15px;border:0;border-radius:12px;background:#7c3aed;color:#fff;font-weight:900;cursor:pointer;margin-top:10px">Submit Order</button>
+<button id="payClose" style="width:100%;padding:12px;border:2px solid #ddd;border-radius:12px;background:#fff;font-weight:700;cursor:pointer;margin-top:8px">Close</button>
+<div id="payReview" style="display:none;text-align:center;padding:16px">
+<div style="font-size:48px">⏳</div><h3>Order Under Review</h3>
+<p>Your payment screenshot has been received. Your plan will be activated within a few minutes after review. Activation code will be sent on WhatsApp.</p>
+<a id="payWa" href="#" target="_blank" style="display:block;background:#22c55e;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:900">Send Screenshot on WhatsApp</a>
+</div>
+</div></div>
+<script>
+/* Buy Plan payment checkout */
+(function(){
+ var plan="",price="";
+ document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+   if(a.textContent.indexOf("Buy Plan")<0)return;
+   a.onclick=function(e){e.preventDefault();
+     var card=a.closest("div");var t=card?card.textContent:"";
+     plan=t.indexOf("Premium")>-1?"Premium":t.indexOf("Pro")>-1?"Pro":"Basic";
+     price=plan=="Premium"?"$40":plan=="Pro"?"$23":"$15";
+     document.getElementById("payTitle").textContent="Buy "+plan+" Plan";
+     document.getElementById("payAmount").textContent="Amount to pay: "+price+" / month";
+     var u=JSON.parse(localStorage.getItem("minal_user")||"null");
+     if(u){document.getElementById("payName").value=u.name;document.getElementById("payEmail").value=u.email;}
+     document.getElementById("payReview").style.display="none";
+     document.getElementById("paySubmit").style.display="";
+     document.getElementById("payModal").style.display="flex";
+   };
+ });
+ document.getElementById("payClose").onclick=function(){document.getElementById("payModal").style.display="none";};
+ document.getElementById("payShot").onchange=function(e){
+   var f=e.target.files[0];if(!f)return;var r=new FileReader();
+   r.onload=function(){var img=document.getElementById("payPreview");img.src=r.result;img.style.display="block";};
+   r.readAsDataURL(f);};
+ document.getElementById("paySubmit").onclick=function(){
+   if(!document.getElementById("payShot").files.length){alert("Payment screenshot upload karen.");return;}
+   var name=document.getElementById("payName").value.trim(),email=document.getElementById("payEmail").value.trim();
+   if(!name||!email){alert("Name aur email likhen.");return;}
+   var orders=JSON.parse(localStorage.getItem("minal_orders")||"[]");
+   orders.push({plan:plan,price:price,name:name,email:email,date:new Date().toISOString(),status:"review"});
+   localStorage.setItem("minal_orders",JSON.stringify(orders));
+   document.getElementById("payWa").href="https://wa.me/923266029308?text="+encodeURIComponent("I paid "+price+" for "+plan+" plan. Name: "+name+" Email: "+email+". Screenshot attached.");
+   document.getElementById("paySubmit").style.display="none";
+   document.getElementById("payReview").style.display="block";
+ };
+})();
+</script>
 </body></html>
