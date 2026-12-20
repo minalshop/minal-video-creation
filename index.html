@@ -141,7 +141,7 @@ document.getElementById("actBtn").onclick=async function(){
 var KEY="minal_tokens_v1";
 function today(){return new Date().toISOString().slice(0,10)}
 function loadT(){try{var d=JSON.parse(localStorage.getItem(KEY)||"{}");if(d.date!==today())d={date:today(),left:50};return d}catch(e){return{date:today(),left:50}}}
-function showT(d){document.getElementById("tokenBar").textContent="🎟️ Today's tokens: "+d.left+" / 50 · Image 10 · Voiceover 5 · 50 again tomorrow"}
+function showT(d){document.getElementById("tokenBar").textContent="🎟️ Remaining Tokens: "+d.left+" / 50 · Image 10 · Voiceover 5"}
 function spend(n){var d=loadT();if(d.left<n){alert("Today's tokens are finished. You will get 50 again tomorrow.");return false}d.left-=n;localStorage.setItem(KEY,JSON.stringify(d));showT(d);return true}
 showT(loadT());
 
@@ -188,7 +188,7 @@ document.getElementById("voStop").onclick=function(){speechSynthesis.cancel()};
       if(s.querySelector("#suBtn")||s.textContent.indexOf("Subscription Plans")>-1){s.style.display="";return}
       s.style.display=u?"":"none";
     });
-    var tb=document.getElementById("tokenBar"); if(tb)tb.style.display=u?"":"none";
+    var tb=document.getElementById("tokenBar"); if(tb)tb.style.display="";
   }
   gate();
   ["suBtn","liBtn","loBtn"].forEach(function(id){
