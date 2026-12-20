@@ -886,5 +886,39 @@ document.addEventListener("DOMContentLoaded",function(){
   window.__minalTokens={load:load,save:save};
   document.addEventListener("DOMContentLoaded",function(){show(load())});
 })();
-</script></body>
+</script>
+<section id="imageVoice" style="max-width:900px;margin:30px auto;padding:20px">
+<h2 style="text-align:center">🖼️ Image Creation — Free</h2>
+<p style="text-align:center">Prompt likho, tasveer banao, download karo. Koi limit nahi.</p>
+<textarea id="imgPrompt" rows="3" style="width:100%;padding:12px;border-radius:12px" placeholder="Misal: Kadu aur Pado jungle mein aam kha rahe hain, cartoon style"></textarea>
+<button id="imgBtn" style="width:100%;padding:14px;margin-top:10px;border-radius:12px;background:#e11d2e;color:#fff;font-weight:800;border:0">Tasveer Banao</button>
+<div id="imgOut" style="text-align:center;margin-top:14px"></div>
+<h2 style="text-align:center;margin-top:40px">🎙️ Voiceover — Free</h2>
+<p style="text-align:center">Text likho, awaz suno aur record karke download karo. Urdu, Hindi, English.</p>
+<textarea id="voText" rows="4" style="width:100%;padding:12px;border-radius:12px" placeholder="Voiceover ka text yahan likho"></textarea>
+<select id="voLang" style="width:100%;padding:12px;border-radius:12px;margin-top:10px">
+<option value="ur-PK">Urdu</option><option value="hi-IN">Hindi</option><option value="en-US">English</option>
+</select>
+<button id="voBtn" style="width:100%;padding:14px;margin-top:10px;border-radius:12px;background:#062a5e;color:#fff;font-weight:800;border:0">Awaz Chalao</button>
+</section>
+<script>
+document.getElementById("imgBtn").onclick=function(){
+  var pr=document.getElementById("imgPrompt").value.trim(); if(!pr)return;
+  var out=document.getElementById("imgOut"); out.innerHTML="Tasveer ban rahi hai…";
+  var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(pr+", high quality, detailed, no text, no watermark")+"?width=1024&height=1024&seed="+Math.floor(Math.random()*99999)+"&nologo=true&model=flux";
+  var img=new Image(); img.crossOrigin="anonymous"; img.style.maxWidth="100%"; img.style.borderRadius="14px";
+  img.onload=function(){out.innerHTML="";out.appendChild(img);
+    var a=document.createElement("a");a.href=url;a.download="minal-image.jpg";a.textContent="⬇️ Tasveer Download Karo";
+    a.style.cssText="display:block;margin-top:10px;font-weight:800";out.appendChild(a);};
+  img.onerror=function(){out.innerHTML="Tasveer nahi bani, dobara try karo."};
+  img.src=url;
+};
+document.getElementById("voBtn").onclick=function(){
+  var t=document.getElementById("voText").value.trim(); if(!t)return;
+  speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(t); u.lang=document.getElementById("voLang").value; u.rate=0.95;
+  speechSynthesis.speak(u);
+};
+</script>
+</body>
 </html>
