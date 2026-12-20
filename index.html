@@ -526,4 +526,20 @@ document.addEventListener("DOMContentLoaded",function(){
  };
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ var chars={
+  ur:["👨 Ahmed — Man","👩 Fatima — Woman","👴 Dada Jaan — Old Man","👵 Dadi — Old Woman","🧒 Ali — Boy","👧 Ayesha — Girl","🎙️ Kahani Wala — Storyteller","📺 News Wala — Anchor"],
+  hi:["👨 Raju — Man","👩 Priya — Woman","👴 Dada Ji — Old Man","👵 Dadi — Old Woman","🧒 Chotu — Boy","👧 Chinki — Girl","🎙️ Katha Wala — Storyteller","📺 News Wala — Anchor"],
+  en:["👨 Jack — Man","👩 Lily — Woman","👴 Grandpa — Old Man","👵 Grandma — Old Woman","🧒 Tom — Boy","👧 Emma — Girl","🎙️ Storyteller","📺 News Anchor"]
+ };
+ function fill(){
+  var v=document.getElementById("voLang").value.toLowerCase();
+  var k=v.indexOf("urdu")>-1||v=="ur"?"ur":(v.indexOf("hindi")>-1||v=="hi"?"hi":"en");
+  var sel=document.getElementById("voChar"); sel.innerHTML="";
+  chars[k].forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c;sel.appendChild(o);});
+ }
+ document.getElementById("voLang").addEventListener("change",fill); fill();
+});
+</script>
 </body></html>
