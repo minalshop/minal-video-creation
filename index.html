@@ -154,7 +154,7 @@ document.getElementById("imgBtn").onclick=function(){
   var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(full)+"?width="+wh[0]+"&height="+wh[1]+"&seed="+Math.floor(Math.random()*99999)+"&nologo=true&model=flux";
   var img=new Image();img.crossOrigin="anonymous";
   img.onload=function(){out.innerHTML="";out.appendChild(img);
-    var a=document.createElement("a");a.href=url;a.download="minal-image.jpg";a.textContent="⬇️ Download Image";
+    var a=document.createElement("a");a.href=url;a.download="minal-image.jpg";a.textContent="⬇️ Download Image";a.onclick=async function(e){e.preventDefault();try{var r=await fetch(a.href);var b=await r.blob();var u=URL.createObjectURL(b);var t=document.createElement("a");t.href=u;t.download="minal-image.jpg";document.body.appendChild(t);t.click();t.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}catch(err){window.open(a.href,"_blank");}};
     a.style.cssText="display:block;margin-top:10px;font-weight:800";out.appendChild(a)};
   img.onerror=function(){out.innerHTML="Image could not be created, try again."};
   img.src=url;
@@ -411,7 +411,7 @@ window.addEventListener("load",function(){
    var url="https://image.pollinations.ai/prompt/"+encodeURIComponent(full)+"?width="+wh[0]+"&height="+wh[1]+"&seed="+seed+"&nologo=true&model=flux&enhance=true";
    var img=new Image();img.crossOrigin="anonymous";img.style.maxWidth="100%";img.style.borderRadius="14px";
    img.onload=function(){out.innerHTML="";out.appendChild(img);
-     var a=document.createElement("a");a.href=url;a.download="minal-image.jpg";a.textContent="⬇️ Download Image";
+     var a=document.createElement("a");a.href=url;a.download="minal-image.jpg";a.textContent="⬇️ Download Image";a.onclick=async function(e){e.preventDefault();try{var r=await fetch(a.href);var b=await r.blob();var u=URL.createObjectURL(b);var t=document.createElement("a");t.href=u;t.download="minal-image.jpg";document.body.appendChild(t);t.click();t.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);}catch(err){window.open(a.href,"_blank");}};
      a.style.cssText="display:block;margin-top:10px;font-weight:900;color:#7c3aed";out.appendChild(a);
      var b=document.createElement("button");b.textContent="🔄 Create Again (New Version)";
      b.style.cssText="width:100%;padding:12px;border-radius:12px;border:2px solid #a855f7;background:#fff;font-weight:800;cursor:pointer;margin-top:8px";
