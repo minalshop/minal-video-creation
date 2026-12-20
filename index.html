@@ -920,5 +920,39 @@ document.getElementById("voBtn").onclick=function(){
   speechSynthesis.speak(u);
 };
 </script>
+
+<script>
+/* Voice characters: Urdu / Hindi / English alag alag */
+(function(){
+  var chars={
+    "ur-PK":[["Kadu — Mazedar Ladka",1.4,1.0],["Pado — Choti Ladki",1.8,1.05],["Sheru — Bhaari Mard",0.7,0.9],["Dada Jaan — Buzurg",0.8,0.8],["Ammi — Narm Aurat",1.2,0.95],["Kahani Sunane Wala",1.0,0.92],["News Wala",1.0,1.1],["Bacha — Shararti",1.9,1.1]],
+    "hi-IN":[["Raju — Mazedar Ladka",1.4,1.0],["Chinki — Choti Ladki",1.8,1.05],["Sher Singh — Bhaari Mard",0.7,0.9],["Dada Ji — Buzurg",0.8,0.8],["Maa — Narm Aurat",1.2,0.95],["Katha Sunane Wala",1.0,0.92],["News Wala",1.0,1.1],["Chotu — Shararti Bacha",1.9,1.1]],
+    "en-US":[["Jack — Funny Boy",1.4,1.0],["Lily — Little Girl",1.8,1.05],["Leo — Deep Man",0.7,0.9],["Grandpa — Old Man",0.8,0.8],["Mom — Soft Woman",1.2,0.95],["Storyteller",1.0,0.92],["News Anchor",1.0,1.1],["Kid — Naughty Child",1.9,1.1]]
+  };
+  var langSel=document.getElementById("voLang"); if(!langSel)return;
+  var charSel=document.createElement("select"); charSel.id="voChar";
+  charSel.style.cssText="width:100%;padding:12px;border-radius:12px;margin-top:10px";
+  langSel.parentNode.insertBefore(charSel,langSel.nextSibling);
+  function fill(){
+    charSel.innerHTML="";
+    (chars[langSel.value]||[]).forEach(function(c,i){
+      var o=document.createElement("option");o.value=i;o.textContent="🎭 "+c[0];charSel.appendChild(o);
+    });
+  }
+  langSel.addEventListener("change",fill); fill();
+  var btn=document.getElementById("voBtn");
+  btn.onclick=function(){
+    var t=document.getElementById("voText").value.trim(); if(!t)return;
+    var c=(chars[langSel.value]||[])[Number(charSel.value)]||["",1,1];
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(t);
+    u.lang=langSel.value; u.pitch=c[1]; u.rate=c[2];
+    var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.indexOf(langSel.value.slice(0,2))===0});
+    if(vs.length)u.voice=vs[Number(charSel.value)%vs.length];
+    speechSynthesis.speak(u);
+  };
+  if(speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=function(){};
+})();
+</script>
 </body>
 </html>
