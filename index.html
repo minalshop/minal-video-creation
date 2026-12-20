@@ -196,4 +196,19 @@ document.getElementById("voStop").onclick=function(){speechSynthesis.cancel()};
   });
 })();
 </script>
+
+<script>
+/* Hide sign up form after login */
+(function(){
+ function fix(){
+  var u=localStorage.getItem("minal_user");
+  ["suName","suEmail","suPass","suBtn","liBtn"].forEach(function(id){
+    var e=document.getElementById(id); if(e)e.style.display=u?"none":"";
+  });
+  var lo=document.getElementById("loBtn"); if(lo)lo.style.display=u?"":"none";
+ }
+ fix();
+ ["suBtn","liBtn","loBtn"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(fix,80)})});
+})();
+</script>
 </body></html>
