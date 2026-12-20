@@ -771,6 +771,7 @@ function validate(){
 }
 function run(record){
   if(running||!validate())return;
+  if(record&&window.__minalTokens){var td=window.__minalTokens.load();if(td.left<10){setStatus("Aaj ke tokens khatam ho gaye hain. Kal phir 50 tokens milenge.");return}td.left-=10;window.__minalTokens.save(td)}
   running=true;stopFlag=false;
   preloadAI(makeScenes(),function(){runInner(record)});
 }
@@ -869,5 +870,21 @@ document.addEventListener("DOMContentLoaded",function(){
   var st=document.getElementById("status");
   if(st&&!st.textContent.trim())st.textContent="Prompt likho, Create dabao, video download karo.";
 });
+</script><script>
+/* Daily token system: 50 free tokens every day, 10 tokens per video */
+(function(){
+  var KEY="minal_tokens_v1";
+  function today(){return new Date().toISOString().slice(0,10)}
+  function load(){try{var d=JSON.parse(localStorage.getItem(KEY)||"{}");if(d.date!==today())d={date:today(),left:50};return d}catch(e){return{date:today(),left:50}}}
+  function save(d){localStorage.setItem(KEY,JSON.stringify(d));show(d)}
+  function show(d){
+    var el=document.getElementById("tokenBar");
+    if(!el){el=document.createElement("div");el.id="tokenBar";el.style.cssText="text-align:center;font-weight:700;margin:10px auto;padding:10px 14px;border-radius:999px;background:#062a5e;color:#fff;max-width:420px";
+      var st=document.getElementById("status"); if(st&&st.parentNode)st.parentNode.insertBefore(el,st); else document.body.prepend(el);}
+    el.textContent="🎟️ Aaj ke tokens: "+d.left+" / 50 · 1 video = 10 tokens · Kal phir 50 milenge";
+  }
+  window.__minalTokens={load:load,save:save};
+  document.addEventListener("DOMContentLoaded",function(){show(load())});
+})();
 </script></body>
 </html>
