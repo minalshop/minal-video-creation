@@ -231,4 +231,23 @@ document.getElementById("voStop").onclick=function(){speechSynthesis.cancel()};
  ["suBtn","liBtn"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(chip,100)})});
 })();
 </script>
+
+<script>
+/* I already have an account toggle + Google button */
+(function(){
+ var su=document.getElementById("suBtn"); if(!su)return;
+ var wrap=document.createElement("div");
+ wrap.innerHTML='<button id="googleBtn" style="width:100%;padding:14px;border-radius:12px;border:2px solid #ddd;background:#fff;font-weight:800;cursor:pointer;margin:8px 0">🔵 Continue with Google</button>'
+ +'<p style="text-align:center;margin:10px 0">I already have an account? <a href="#" id="haveAcc" style="color:#7c3aed;font-weight:800">Login</a></p>'
+ +'<p style="text-align:center;margin:10px 0;display:none" id="needAcc">New here? <a href="#" id="needAccLink" style="color:#7c3aed;font-weight:800">Sign Up</a></p>';
+ su.parentNode.insertBefore(wrap,su);
+ var li=document.getElementById("liBtn"); if(li)li.style.display="none";
+ document.getElementById("haveAcc").onclick=function(e){e.preventDefault();
+   document.getElementById("suName").style.display="none";su.style.display="none";
+   if(li)li.style.display="";document.getElementById("needAcc").style.display="";this.parentNode.style.display="none";};
+ document.getElementById("needAccLink").onclick=function(e){e.preventDefault();location.reload();};
+ document.getElementById("googleBtn").onclick=function(){
+   alert("Google sign up jald aa raha hai. Abhi email se sign up karen.");};
+})();
+</script>
 </body></html>
