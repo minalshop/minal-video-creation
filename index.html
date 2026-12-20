@@ -473,6 +473,43 @@ function photoFor(scene){
   if(/sunrise|mountain|river|valley|sunset|sky|bird/.test(t)&&PHOTOS.mountain)return PHOTOS.mountain;
   return PHOTOS[keys[scene.seed%keys.length]];
 }
+
+/* AI scene image generated from the exact prompt */
+var AIIMGS={};
+function aiPromptFor(scene){
+  var style=$("style").value;
+  var base=scene.text.replace(/^Chapter \d+:\s*/,"");
+  var chars="";
+  if(/kadu/i.test(base))chars+=" Kadu is a round funny orange pumpkin character with a green stem, big smile.";
+  if(/pado/i.test(base))chars+=" Pado is a small clever blue bird character.";
+  if(/sheru/i.test(base))chars+=" Sheru is a brave kind lion character with a big mane.";
+  var look=style==="cartoon"?"colorful 3D cartoon animation style, cute characters, bright jungle colours":style==="cinematic"?"cinematic photorealistic film still, dramatic light":"photorealistic, ultra detailed, natural light";
+  return base+"."+chars+" "+look+", vertical composition, no text, no watermark";
+}
+function aiImageFor(scene){
+  var key=scene.seed+"|"+scene.text;
+  if(AIIMGS[key]!==undefined)return AIIMGS[key];
+  AIIMGS[key]=null;
+  var img=new Image();img.crossOrigin="anonymous";
+  var w=stage.width>=stage.height?1024:576,hh=stage.width>=stage.height?576:1024;
+  img.onload=function(){AIIMGS[key]=img;if(!running)drawScene(scene,0,1)};
+  img.onerror=function(){AIIMGS[key]=false};
+  img.src="https://image.pollinations.ai/prompt/"+encodeURIComponent(aiPromptFor(scene))+"?width="+w+"&height="+hh+"&seed="+(scene.seed%100000)+"&nologo=true&model=flux";
+  return null;
+}
+function preloadAI(scenes,done){
+  if(mode==="pic"){done();return}
+  var pending=scenes.length,finished=false;
+  setStatus("<b>Prompt ke hisab se scenes ban rahe hain…</b> thora wait karen, har scene ki tasveer aap ke prompt se ban rahi hai.");
+  var timer=setTimeout(function(){if(!finished){finished=true;done()}},90000);
+  scenes.forEach(function(s){
+    var key=s.seed+"|"+s.text;
+    var check=setInterval(function(){
+      if(AIIMGS[key]!==null&&AIIMGS[key]!==undefined){clearInterval(check);if(--pending<=0&&!finished){finished=true;clearTimeout(timer);done()}}
+    },400);
+    aiImageFor(s);
+  });
+}
 function drawScene(scene,t,alpha){
   var W=stage.width,H=stage.height;
   if(!scene)scene=makeScenes()[0];
@@ -487,6 +524,14 @@ function drawScene(scene,t,alpha){
     var shade=ctx.createLinearGradient(0,H*0.55,0,H);
     shade.addColorStop(0,"rgba(0,0,0,0)");shade.addColorStop(1,"rgba(0,0,0,.55)");
     ctx.fillStyle=shade;ctx.fillRect(-W*0.1,-H*0.1,W*1.2,H*1.2);
+  }else if(aiImageFor(scene)){
+    var ai=aiImageFor(scene);
+    var aw=ai.naturalWidth,ah=ai.naturalHeight;
+    var ascale=Math.max(W/aw,H/ah)*1.08;
+    ctx.drawImage(ai,(W-aw*ascale)/2,(H-ah*ascale)/2,aw*ascale,ah*ascale);
+    var ashade=ctx.createLinearGradient(0,H*0.6,0,H);
+    ashade.addColorStop(0,"rgba(0,0,0,0)");ashade.addColorStop(1,"rgba(0,0,0,.45)");
+    ctx.fillStyle=ashade;ctx.fillRect(-W*0.1,-H*0.1,W*1.2,H*1.2);
   }else if($("style").value!=="cartoon"&&photoFor(scene)){
     var ph=photoFor(scene);
     var pw=ph.naturalWidth,phh=ph.naturalHeight;
@@ -727,6 +772,9 @@ function validate(){
 function run(record){
   if(running||!validate())return;
   running=true;stopFlag=false;
+  preloadAI(makeScenes(),function(){runInner(record)});
+}
+function runInner(record){
   var scenes=makeScenes(),total=Number($("duration").value),speed=Number($("speed").value);
   var sceneDur=(total/scenes.length)/speed;
   var totalRender=sceneDur*scenes.length;
@@ -809,5 +857,17 @@ $("stopBtn").addEventListener("click",function(){stopFlag=true});
 setFormat();showPlan();
 })();
 </script>
-</body>
+<script>
+/* Short method: prompt -> Create -> Download. Advanced options hidden. */
+document.addEventListener("DOMContentLoaded",function(){
+  ["format","style","duration","speed","voiceLang"].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){var wrap=el.closest(".field")||el.parentElement; if(wrap)wrap.style.display="none";}
+  });
+  var vs=document.getElementById("voiceScript");
+  if(vs){var w=vs.closest(".field")||vs.parentElement; if(w)w.style.display="none";}
+  var st=document.getElementById("status");
+  if(st&&!st.textContent.trim())st.textContent="Prompt likho, Create dabao, video download karo.";
+});
+</script></body>
 </html>
