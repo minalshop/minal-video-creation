@@ -211,4 +211,24 @@ document.getElementById("voStop").onclick=function(){speechSynthesis.cancel()};
  ["suBtn","liBtn","loBtn"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(fix,80)})});
 })();
 </script>
+
+<div id="userChip" style="position:fixed;top:10px;right:10px;z-index:99;background:#7c3aed;color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;display:none;box-shadow:0 4px 14px rgba(0,0,0,.3)"></div>
+<script>
+/* Name in top corner, logout on name click */
+(function(){
+ function chip(){
+  var u=JSON.parse(localStorage.getItem("minal_user")||"null");
+  var c=document.getElementById("userChip");
+  var sec=document.getElementById("suBtn");
+  var card=sec?sec.closest("section"):null;
+  if(u){c.textContent="👤 "+u.name+" ▾";c.style.display="block";if(card)card.style.display="none";}
+  else{c.style.display="none";if(card)card.style.display="";}
+ }
+ document.getElementById("userChip").onclick=function(){
+   if(confirm("Logout karna hai?")){localStorage.removeItem("minal_user");location.reload();}
+ };
+ chip();
+ ["suBtn","liBtn"].forEach(function(id){var b=document.getElementById(id);if(b)b.addEventListener("click",function(){setTimeout(chip,100)})});
+})();
+</script>
 </body></html>
