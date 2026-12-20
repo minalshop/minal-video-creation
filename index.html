@@ -558,4 +558,18 @@ document.addEventListener("DOMContentLoaded",function(){
   btn.disabled=false;btn.textContent="▶️ Play Voice — 5 Tokens";};
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+ document.addEventListener("click",function(e){
+  var a=e.target.closest("a[download]"); if(!a||a.dataset.adDone)return;
+  e.preventDefault();
+  var m=document.createElement("div");m.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999;display:flex;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px";
+  m.innerHTML="<div><h2>📢 Advertisement</h2><p>Your download will start in <b id='adSec'>5</b> seconds...</p><p>creation.minalshop.com</p></div>";
+  document.body.appendChild(m);
+  try{var sc=document.createElement("script");sc.src="https://5gvci.com/act/files/tag.min.js?z=12531163";document.body.appendChild(sc);}catch(x){}
+  var sec=5;var iv=setInterval(function(){sec--;var el=document.getElementById("adSec");if(el)el.textContent=sec;
+   if(sec<=0){clearInterval(iv);m.remove();a.dataset.adDone="1";a.click();}},1000);
+ },true);
+});
+</script>
 </body></html>
